@@ -4,7 +4,7 @@
 
 A double-entry ledger API (NestJS, PostgreSQL) that enforces balance invariants under concurrent transfers and is property-tested against overdraft and deadlock races.
 
-> Work in progress: see [docs/SPEC.md](docs/SPEC.md) for the spec and build plan.
+> Work in progress.
 
 ## Quick start
 
