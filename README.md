@@ -1,5 +1,7 @@
 # Ledger API
 
+[![CI](https://github.com/randylirano/ledger-api/actions/workflows/ci.yml/badge.svg)](https://github.com/randylirano/ledger-api/actions/workflows/ci.yml)
+
 A double-entry ledger API (NestJS, PostgreSQL) that enforces balance invariants under concurrent transfers and is property-tested against overdraft and deadlock races.
 
 > Work in progress: see [docs/SPEC.md](docs/SPEC.md) for the spec and build plan.
