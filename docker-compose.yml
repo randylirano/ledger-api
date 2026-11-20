@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ledger
+      POSTGRES_PASSWORD: ledger
+      POSTGRES_DB: ledger
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ledger -d ledger']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://ledger:ledger@postgres:5432/ledger
+      PORT: 3000
+      API_KEY: ${API_KEY:-dev-api-key-change-me-0123456789}
+      DEMO_MODE: ${DEMO_MODE:-false}
+    ports:
+      - '3000:3000'
+
+volumes:
+  pgdata:
