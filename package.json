@@ -15,6 +15,7 @@
     "migrate": "node-pg-migrate up -m src/migrations",
     "migrate:down": "node-pg-migrate down -m src/migrations",
     "migrate:create": "node-pg-migrate create -m src/migrations -j sql",
+    "migrate:cycle": "bun run migrate && bun run migrate:down && bun run migrate",
     "test": "jest -c test/jest.config.js",
     "test:race": "jest -c test/jest.race.config.js",
     "lint": "eslint . && tsc --noEmit -p tsconfig.json",

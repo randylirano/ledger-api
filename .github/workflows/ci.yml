@@ -29,6 +29,7 @@ jobs:
         with:
           bun-version: 1.4.4
       - run: bun install --frozen-lockfile
-      - run: bun run migrate
+      - name: Newest migration applies cleanly (up, down, up)
+        run: bun run migrate:cycle
       # Tests use Testcontainers (Docker is available on ubuntu-latest).
       - run: bun run verify

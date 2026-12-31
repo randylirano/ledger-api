@@ -22,14 +22,14 @@ Whole stack in one command: `docker compose up --build`.
 
 ## Scripts
 
-| Script                                                       | What it does                                                      |
-| ------------------------------------------------------------ | ----------------------------------------------------------------- |
-| `bun run dev`                                                | Watch mode                                                        |
-| `bun run migrate` / `migrate:down` / `migrate:create <name>` | node-pg-migrate (SQL migrations in `src/migrations`)              |
-| `bun run test`                                               | Unit + integration tests against a real Postgres (Testcontainers) |
-| `bun run test:race`                                          | Concurrency/property tests                                        |
-| `bun run lint`                                               | ESLint + type check                                               |
-| `bun run verify`                                             | lint + test + test:race: the gate for every change                |
+| Script                                                                         | What it does                                                      |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| `bun run dev`                                                                  | Watch mode                                                        |
+| `bun run migrate` / `migrate:down` / `migrate:create <name>` / `migrate:cycle` | node-pg-migrate (SQL migrations in `src/migrations`)              |
+| `bun run test`                                                                 | Unit + integration tests against a real Postgres (Testcontainers) |
+| `bun run test:race`                                                            | Concurrency/property tests                                        |
+| `bun run lint`                                                                 | ESLint + type check                                               |
+| `bun run verify`                                                               | lint + test + test:race: the gate for every change                |
 
 ## Design decisions
 
