@@ -9,12 +9,11 @@ export type CreateAccountInput = z.infer<typeof CreateAccountSchema>;
 
 export const AccountIdSchema = z.uuid();
 
-/** API shape of an account. balance is bigint minor units; serialized as an exact JSON number. */
+/** API shape of an account. */
 export interface Account {
   id: string;
   name: string;
   currency: string;
   allow_negative: boolean;
-  balance: bigint;
   created_at: Date;
 }

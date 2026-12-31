@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ProblemError } from '../../common/problem';
+import { ProblemCode, ProblemError } from '../../common/problem';
 import { AccountsRepository } from './accounts.repository';
 import { Account, CreateAccountInput } from './dto';
 
@@ -13,7 +13,7 @@ export class AccountsService {
 
   async get(id: string): Promise<Account> {
     const account = await this.accounts.findById(id);
-    if (!account) throw new ProblemError('not_found', 404, `account ${id} not found`);
+    if (!account) throw new ProblemError(ProblemCode.NOT_FOUND, 404, `account ${id} not found`);
     return account;
   }
 }

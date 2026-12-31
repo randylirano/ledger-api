@@ -1,16 +1,13 @@
 import { ArgumentsHost, Catch, ExceptionFilter, HttpException, Logger } from '@nestjs/common';
 import type { Response } from 'express';
 
-/** Stable error codes from docs/SPEC.md "Error model". Tests assert these, never messages. */
-export type ProblemCode =
-  | 'validation_error'
-  | 'unauthorized'
-  | 'not_found'
-  | 'idempotency_in_progress'
-  | 'currency_mismatch'
-  | 'insufficient_funds'
-  | 'idempotency_conflict'
-  | 'internal_error';
+/** Stable error codes clients can branch on. Tests assert these, never messages. */
+export enum ProblemCode {
+  VALIDATION_ERROR = 'VALIDATION_ERROR',
+  UNAUTHORIZED = 'UNAUTHORIZED',
+  NOT_FOUND = 'NOT_FOUND',
+  INTERNAL_ERROR = 'INTERNAL_ERROR',
+}
 
 /** Throw from anywhere; ProblemFilter renders it as application/problem+json. */
 export class ProblemError extends Error {
@@ -24,11 +21,12 @@ export class ProblemError extends Error {
   }
 }
 
-const CODE_BY_STATUS: Record<number, ProblemCode> = {
-  400: 'validation_error',
-  401: 'unauthorized',
-  404: 'not_found',
-};
+function codeForStatus(status: number): ProblemCode {
+  if (status >= 500) return ProblemCode.INTERNAL_ERROR;
+  if (status === 401) return ProblemCode.UNAUTHORIZED;
+  if (status === 404) return ProblemCode.NOT_FOUND;
+  return ProblemCode.VALIDATION_ERROR;
+}
 
 /** Maps every error to RFC 9457 problem+json with a `code` field. */
 @Catch()
@@ -58,9 +56,8 @@ export class ProblemFilter implements ExceptionFilter {
     if (error instanceof ProblemError) return error;
     if (error instanceof HttpException) {
       const status = error.getStatus();
-      const code = CODE_BY_STATUS[status] ?? (status >= 500 ? 'internal_error' : 'validation_error');
-      return new ProblemError(code, status, error.message);
+      return new ProblemError(codeForStatus(status), status, error.message);
     }
-    return new ProblemError('internal_error', 500);
+    return new ProblemError(ProblemCode.INTERNAL_ERROR, 500);
   }
 }

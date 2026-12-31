@@ -2,7 +2,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import type { Request } from 'express';
 import { env } from '../config/env';
-import { ProblemError } from './problem';
+import { ProblemCode, ProblemError } from './problem';
 
 const digest = (s: string): Buffer => createHash('sha256').update(s).digest();
 
@@ -16,6 +16,6 @@ export class ApiKeyGuard implements CanActivate {
     const [scheme, token] = header.split(' ');
     // Hashing both sides gives equal-length buffers, so the comparison is constant-time.
     if (scheme === 'Bearer' && token && timingSafeEqual(digest(token), this.expected)) return true;
-    throw new ProblemError('unauthorized', 401, 'missing or invalid API key');
+    throw new ProblemError(ProblemCode.UNAUTHORIZED, 401, 'missing or invalid API key');
   }
 }
